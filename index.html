@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Quest - Learn Git Commands by Doing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🚀 Git Quest</h1>
+        <p class="tagline">Master Git commands through interactive missions</p>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="level-indicator">
+            <span id="currentLevel">Level 1</span> / <span id="totalLevels">8</span>
+        </div>
+    </header>
+
+    <main class="game-container">
+        <!-- Left Panel: Instructions & Story -->
+        <section class="left-panel">
+            <div class="story-box">
+                <h2>📖 Mission Brief</h2>
+                <div id="storyContent" class="story-content">
+                    <!-- Story content will be injected here -->
+                </div>
+            </div>
+
+            <div class="objective-box">
+                <h3>🎯 Objective</h3>
+                <p id="objectiveContent"></p>
+            </div>
+
+            <div class="hint-box" id="hintBox" style="display: none;">
+                <h3>💡 Hint</h3>
+                <p id="hintContent"></p>
+            </div>
+
+            <div class="expected-box">
+                <h3>✅ Expected Result</h3>
+                <div id="expectedResult" class="visual-result">
+                    <!-- Visual representation of expected state -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel: Code Editor & Result -->
+        <section class="right-panel">
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span class="terminal-title">🖥️ Git Terminal</span>
+                    <button id="resetBtn" class="btn-secondary">Reset</button>
+                </div>
+                <div class="terminal-prompt">
+                    <span class="prompt-symbol">$</span>
+                    <span id="currentPath" class="current-path">~/project</span>
+                </div>
+                <textarea 
+                    id="codeEditor" 
+                    class="code-editor" 
+                    placeholder="Type your Git commands here... (one per line)"
+                    spellcheck="false"
+                ></textarea>
+                <div class="editor-footer">
+                    <button id="checkBtn" class="btn-primary">Check Answer</button>
+                    <div class="attempt-counter">
+                        Attempts: <span id="attemptCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-container">
+                <div class="result-header">
+                    <span>📊 Current Repository State</span>
+                </div>
+                <div id="visualResult" class="visual-result">
+                    <!-- Visual representation of current state -->
+                </div>
+                <div id="feedbackMessage" class="feedback-message"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <h2>🎉 Mission Complete!</h2>
+            <p id="successMessage"></p>
+            <div class="modal-buttons">
+                <button id="nextLevelBtn" class="btn-primary">Next Level</button>
+                <button id="closeModalBtn" class="btn-secondary">Review</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
